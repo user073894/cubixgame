@@ -12,8 +12,12 @@ export const PUZZLES = [
   { id: "clock", label: "Clock", event: "clock" },
 ] as const;
 export type Puzzle = typeof PUZZLES[number]["id"];
+export const CUBE_PUZZLES = PUZZLES.filter((p) => /^\d+x\d+x\d+$/.test(p.id));
+export const SIDE_PUZZLES = PUZZLES.filter((p) => !/^\d+x\d+x\d+$/.test(p.id));
 export function puzzleInfo(id: Puzzle) { return PUZZLES.find((p) => p.id === id) ?? PUZZLES[0]; }
 export async function puzzleScramble(id: Puzzle): Promise<string> {
   const { randomScrambleForEvent } = await import("cubing/scramble");
-  return (await randomScrambleForEvent(puzzleInfo(id).event)).toString();
+  const scramble = (await randomScrambleForEvent(puzzleInfo(id).event)).toString().trim();
+  if (!scramble) throw new Error(`No scramble was generated for ${id}`);
+  return scramble;
 }

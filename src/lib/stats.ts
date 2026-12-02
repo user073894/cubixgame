@@ -11,11 +11,32 @@ export interface Solve {
   inspectionPenalty?: Penalty | undefined;
   mode?: "cube" | "timer"; // which interface recorded it; missing = virtual cube (legacy)
   puzzle?: Puzzle;
+  profileId?: string;
+}
+
+export function solvesForProfile(solves: Solve[], profileId = "session-1"): Solve[] {
+  return solves.filter((s) => (s.profileId ?? "session-1") === profileId);
 }
 
 /** Records belong to one interface: virtual cube and timer-only keep separate histories. */
-export function solvesForMode(solves: Solve[], mode: "cube" | "timer", puzzle: Puzzle = "3x3x3"): Solve[] {
-  return solves.filter((s) => (s.mode ?? "cube") === mode && (s.puzzle ?? "3x3x3") === puzzle);
+export function solvesForMode(solves: Solve[], mode: "cube" | "timer", puzzle: Puzzle = "3x3x3", profileId = "session-1"): Solve[] {
+  return solvesForProfile(solves, profileId).filter((s) => (s.mode ?? "cube") === mode && (s.puzzle ?? "3x3x3") === puzzle);
+}
+
+export function solvesToCsv(solves: Solve[]): string {
+  const quote = (value: string | number) => `"${String(value).replaceAll('"', '""')}"`;
+  const header = ["date", "time_ms", "effective_ms", "penalty", "mode", "puzzle", "inspection_ms", "scramble"];
+  const rows = solves.map((solve) => [
+    new Date(solve.date).toISOString(),
+    solve.time,
+    effective(solve),
+    solve.penalty,
+    solve.mode ?? "cube",
+    solve.puzzle ?? "3x3x3",
+    solve.inspection ?? "",
+    solve.scramble,
+  ].map(quote).join(","));
+  return [header.map(quote).join(","), ...rows].join("\r\n");
 }
 
 /** ms shaved off the previous best, or null when this solve is not a new personal best. */

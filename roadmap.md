@@ -27,3 +27,7 @@
 - [x] Custom keyboard controls, PC only, persisted.
 - [x] New-PB celebration badge under the timer (clears on Space).
 - [x] Separate records for virtual-cube vs timer-only mode.
+- [ ] Fix puzzle scrambles/viewer loading with retryable progress and stale-chunk recovery; verify all puzzle choices.
+- [ ] Rebuild the dashboard in charcoal with grouped puzzle selection, an always-on run focus, and bottom-left session stats.
+- [ ] Center Settings into Simulator Controls and Profile & Data tabs with local profiles, history clearing, and CSV export.
+- [ ] Update every visible/install version to 1.2.26 and verify desktop/mobile layouts and offline startup.

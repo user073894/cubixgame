@@ -80,7 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" },
-      { name: "theme-color", content: "#0b0b0d" },
+      { name: "theme-color", content: "#0d0d11" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
     ],
@@ -94,7 +94,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", href: `${import.meta.env.BASE_URL}icons/apple-touch-icon.png` },
     ],
     // Dark page from the very first paint (before CSS/JS arrive), so loading is never a white screen.
-    styles: [{ children: "html,body{background:#0b0b0d;color-scheme:dark}" }],
+    styles: [{ children: "html,body{background:#0d0d11;color-scheme:dark}" }],
     scripts: [{ children: BOOT_RECOVERY_SCRIPT }],
   }),
   shellComponent: RootShell,

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { averageOf, bestSingle, formatTime, pbShaved, solvesForMode, type Solve } from "./stats";
+import { averageOf, bestSingle, formatTime, pbShaved, solvesForMode, solvesForProfile, solvesToCsv, type Solve } from "./stats";
 import { invertAlg, moveToTurn, turnToMove } from "./cube/moves";
 
 const mk = (time: number, penalty: Solve["penalty"] = "none"): Solve => ({
@@ -54,6 +54,23 @@ describe("per-mode records", () => {
     const legacy = mk(3000); // no mode = virtual cube
     expect(solvesForMode([cube, timer, legacy], "cube")).toEqual([cube, legacy]);
     expect(solvesForMode([cube, timer, legacy], "timer")).toEqual([timer]);
+  });
+});
+
+describe("practice profiles", () => {
+  it("keeps solves in their selected local profile, including legacy solves in Session 1", () => {
+    const first = { ...mk(1000), profileId: "session-1" };
+    const second = { ...mk(2000), profileId: "session-2" };
+    const legacy = mk(3000);
+    expect(solvesForProfile([first, second, legacy], "session-1")).toEqual([first, legacy]);
+    expect(solvesForProfile([first, second, legacy], "session-2")).toEqual([second]);
+  });
+
+  it("exports CSV fields with quotes and commas escaped", () => {
+    const solve: Solve = { ...mk(1234), scramble: 'R, "U"' };
+    const csv = solvesToCsv([solve]);
+    expect(csv).toContain('"date","time_ms","effective_ms"');
+    expect(csv).toContain('"R, ""U"""');
   });
 });
 
